@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 760" width="100%" height="100%" style="background: #ffffff; font-family: 'Inter', -apple-system, sans-serif;">
+  <defs>
+    <!-- Arrowhead markers -->
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#004d40" />
+    </marker>
+    <marker id="arrow-loop" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0284c7" />
+    </marker>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="115%" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity="0.08" flood-color="#000000"/>
+    </filter>
+  </defs>
+
+  <!-- Title Badge -->
+  <rect x="200" y="12" width="340" height="28" rx="14" fill="#e0f2f1" />
+  <text x="370" y="30" text-anchor="middle" font-size="12" font-weight="700" fill="#004d40" letter-spacing="0.5">SYSTEM FLOWCHART : DIJKSTRA ROUTE SOLVER</text>
+
+  <!-- 1. START -->
+  <rect x="310" y="55" width="120" height="38" rx="19" fill="#004d40" filter="url(#shadow)"/>
+  <text x="370" y="79" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700">Start</text>
+
+  <!-- Line Start -> Input -->
+  <line x1="370" y1="93" x2="370" y2="118" stroke="#004d40" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- 2. INPUT -->
+  <rect x="215" y="120" width="310" height="52" rx="8" fill="#f8fafc" stroke="#004d40" stroke-width="1.8" filter="url(#shadow)"/>
+  <text x="370" y="142" text-anchor="middle" fill="#0f172a" font-size="13" font-weight="700">Input: Starting Location &amp; Priority</text>
+  <text x="370" y="160" text-anchor="middle" fill="#64748b" font-size="11.5">Priority: 1 = Lowest Fare (Tk) | 2 = Fastest Time (Min)</text>
+
+  <!-- Line Input -> Init -->
+  <line x1="370" y1="172" x2="370" y2="198" stroke="#004d40" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- 3. INITIALIZE -->
+  <rect x="185" y="200" width="370" height="62" rx="8" fill="#f8fafc" stroke="#004d40" stroke-width="1.8" filter="url(#shadow)"/>
+  <text x="370" y="222" text-anchor="middle" fill="#0f172a" font-size="13" font-weight="700">Initialize Algorithm Data Structures</text>
+  <text x="370" y="240" text-anchor="middle" fill="#475569" font-size="11.5">minCost[all] = Infinity, parent[all] = -1</text>
+  <text x="370" y="254" text-anchor="middle" fill="#00796b" font-size="11.5" font-weight="600">minCost[startId] = 0 | pq.push({0, startId})</text>
+
+  <!-- Line Init -> Diamond 1 -->
+  <line x1="370" y1="262" x2="370" y2="290" stroke="#004d40" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- 4. DIAMOND 1: Is PQ Empty? -->
+  <polygon points="370,292 470,335 370,378 270,335" fill="#ecfdf5" stroke="#059669" stroke-width="2" filter="url(#shadow)"/>
+  <text x="370" y="330" text-anchor="middle" fill="#065f46" font-size="12" font-weight="700">Is Priority</text>
+  <text x="370" y="346" text-anchor="middle" fill="#065f46" font-size="12" font-weight="700">Queue Empty?</text>
+
+  <!-- PQ Empty: YES -> No Route Found -> End -->
+  <line x1="270" y1="335" x2="110" y2="335" stroke="#e11d48" stroke-width="2"/>
+  <line x1="110" y1="335" x2="110" y2="685" stroke="#e11d48" stroke-width="2"/>
+  <line x1="110" y1="685" x2="310" y2="685" stroke="#e11d48" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="145" y="322" width="85" height="22" rx="4" fill="#ffe4e6"/>
+  <text x="187" y="337" text-anchor="middle" fill="#be123c" font-size="10.5" font-weight="700">Yes (Empty)</text>
+
+  <!-- PQ Empty: NO -> Extract Node u -->
+  <line x1="370" y1="378" x2="370" y2="410" stroke="#004d40" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="378" y="385" width="32" height="18" rx="4" fill="#dcfce7"/>
+  <text x="394" y="398" text-anchor="middle" fill="#15803d" font-size="10.5" font-weight="700">No</text>
+
+  <!-- 5. EXTRACT NODE u -->
+  <rect x="235" y="412" width="270" height="44" rx="8" fill="#f8fafc" stroke="#004d40" stroke-width="1.8" filter="url(#shadow)"/>
+  <text x="370" y="431" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="700">Extract Minimum Cost Node u</text>
+  <text x="370" y="447" text-anchor="middle" fill="#475569" font-size="11">u = pq.top().second | pq.pop()</text>
+
+  <!-- Line Extract -> Diamond 2 -->
+  <line x1="370" y1="456" x2="370" y2="482" stroke="#004d40" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- 6. DIAMOND 2: Is u == VU? -->
+  <polygon points="370,484 470,528 370,572 270,528" fill="#ecfdf5" stroke="#059669" stroke-width="2" filter="url(#shadow)"/>
+  <text x="370" y="522" text-anchor="middle" fill="#065f46" font-size="12" font-weight="700">Is u == Varendra</text>
+  <text x="370" y="538" text-anchor="middle" fill="#065f46" font-size="12" font-weight="700">University (VU)?</text>
+
+  <!-- Diamond 2: YES -> Reconstruct Path -> Output (Right Branch) -->
+  <line x1="470" y1="528" x2="585" y2="528" stroke="#004d40" stroke-width="2"/>
+  <line x1="585" y1="528" x2="585" y2="552" stroke="#004d40" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="495" y="516" width="76" height="20" rx="4" fill="#dcfce7"/>
+  <text x="533" y="530" text-anchor="middle" fill="#15803d" font-size="10.5" font-weight="700">Yes (Reached)</text>
+
+  <!-- 7A. RECONSTRUCT PATH -->
+  <rect x="470" y="555" width="230" height="44" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.8" filter="url(#shadow)"/>
+  <text x="585" y="574" text-anchor="middle" fill="#14532d" font-size="12" font-weight="700">Backtrack Optimal Path</text>
+  <text x="585" y="590" text-anchor="middle" fill="#15803d" font-size="11">Trace predecessors via parent[] array</text>
+
+  <!-- Line 7A -> 7B -->
+  <line x1="585" y1="599" x2="585" y2="622" stroke="#16a34a" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- 7B. OUTPUT RESULT -->
+  <rect x="460" y="624" width="250" height="44" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.8" filter="url(#shadow)"/>
+  <text x="585" y="643" text-anchor="middle" fill="#14532d" font-size="12" font-weight="700">Print Optimal Route &amp; Travel Metrics</text>
+  <text x="585" y="659" text-anchor="middle" fill="#15803d" font-size="11">Display Itinerary, Total Fare &amp; Time</text>
+
+  <!-- Line 7B -> End -->
+  <line x1="585" y1="668" x2="585" y2="685" stroke="#16a34a" stroke-width="2"/>
+  <line x1="585" y1="685" x2="435" y2="685" stroke="#004d40" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Diamond 2: NO -> Edge Relaxation (Bottom Branch) -->
+  <line x1="370" y1="572" x2="370" y2="600" stroke="#0284c7" stroke-width="2" marker-end="url(#arrow-loop)"/>
+  <rect x="378" y="578" width="28" height="18" rx="4" fill="#e0f2fe"/>
+  <text x="392" y="591" text-anchor="middle" fill="#0369a1" font-size="10.5" font-weight="700">No</text>
+
+  <!-- 8. RELAXATION BOX -->
+  <rect x="220" y="602" width="300" height="52" rx="8" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.8" filter="url(#shadow)"/>
+  <text x="370" y="622" text-anchor="middle" fill="#0369a1" font-size="12" font-weight="700">Relax Neighboring Edges of Node u</text>
+  <text x="370" y="638" text-anchor="middle" fill="#0c4a6e" font-size="11">If minCost[u] + weight &lt; minCost[v]:</text>
+  <text x="370" y="650" text-anchor="middle" fill="#0284c7" font-size="10.5" font-weight="600">Update minCost[v], set parent[v]=u, push to pq</text>
+
+  <!-- Loop back from Relaxation to Diamond 1 (Is PQ Empty) -->
+  <line x1="220" y1="628" x2="150" y2="628" stroke="#0284c7" stroke-width="2" stroke-dasharray="4,3"/>
+  <line x1="150" y1="628" x2="150" y2="305" stroke="#0284c7" stroke-width="2" stroke-dasharray="4,3"/>
+  <line x1="150" y1="305" x2="320" y2="305" stroke="#0284c7" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#arrow-loop)"/>
+  <rect x="115" y="465" width="70" height="20" rx="4" fill="#e0f2fe"/>
+  <text x="150" y="479" text-anchor="middle" fill="#0369a1" font-size="10" font-weight="700">Next Turn</text>
+
+  <!-- 9. END -->
+  <rect x="315" y="666" width="110" height="38" rx="19" fill="#1e293b" filter="url(#shadow)"/>
+  <text x="370" y="690" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700">End</text>
+</svg>
