@@ -163,7 +163,54 @@ void findRouteToVU(string startInput, int choice) {
 
 int main() {
 
-  
+  addRoute("Katakhali", "Varendra University", 30, 18); 
+    addRoute("Katakhali", "Binodpur", 10, 8);
+    addRoute("Binodpur", "Kazla", 5, 4);
+    addRoute("Kazla", "Talaimari", 5, 4);
+    addRoute("Talaimari", "Varendra University", 20, 13); 
+    addRoute("Talaimari", "Bhadra", 5, 5);
+    addRoute("Bhadra", "Varendra University", 15, 15);    
+    addRoute("Bhadra", "Railgate", 5, 5);
+    addRoute("Bhadra", "Zero Point", 10, 10);
+    addRoute("Zero Point", "Alupatti", 5, 4);
+    addRoute("Alupatti", "Talaimari", 10, 7);
+    addRoute("Zero Point", "New Market", 5, 4);
+    addRoute("New Market", "Railgate", 5, 3);
+    addRoute("New Market", "Bornali Mor", 5, 5);
+    addRoute("Bornali Mor", "Laxmipur", 5, 4);
+    addRoute("Laxmipur", "Zero Point", 10, 7);
+    addRoute("Laxmipur", "Court", 10, 7);
+    addRoute("Court", "Kashiadanga", 15, 12);
+    addRoute("Railgate", "Amchattar", 10, 10);
+    addRoute("Amchattar", "Naodapara", 5, 5);
+    addRoute("Naodapara", "Varendra University", 10, 11);
+    addRoute("Amchattar", "Varendra University", 15, 8);
+
+    cout << "=======================================================\n";
+    cout << "   VARENDRA UNIVERSITY OPTIMAL ROUTE FINDER (CSE 2204) \n";
+    cout << "=======================================================\n";
+    cout << "Available Locations:\n";
+    cout << " - Katakhali    - Binodpur     - Kazla        - Talaimari\n";
+    cout << " - Bhadra       - Railgate     - Zero Point   - Alupatti\n";
+    cout << " - New Market   - Bornali Mor  - Laxmipur     - Court\n";
+    cout << " - Kashiadanga  - Amchattar    - Naodapara\n";
+    cout << "-------------------------------------------------------\n";
+    cout << "Destination: Varendra University\n";
+    cout << "=======================================================\n";
+
+    string startLocation;
+    int choice;
+
+    cout << "\nEnter your starting location: ";
+    getline(cin, startLocation);
+
+    cout << "\nChoose Your Option:\n";
+    cout << "  1. Cheapest Route (Minimum Fare)\n";
+    cout << "  2. Fastest Route  (Minimum Time)\n";
+    cout << "Enter choice (1 or 2): ";
+    cin >> choice;
+
+    findRouteToVU(startLocation, choice);
 
     return 0;
 }
