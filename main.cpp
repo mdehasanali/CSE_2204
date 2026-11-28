@@ -64,6 +64,102 @@ int findNodeId(string input) {
     return -1; // পাওয়া না গেলে
 }
 
+// ২. ডাইজকস্ট্রা অ্যালগরিদম (Dijkstra's Algorithm)
+void findRouteToVU(string startInput, int choice) {
+    int startId = findNodeId(startInput);
+    int endId = nameToId[DESTINATION];
+
+    if (startId == -1) {
+        cout << "\n[!] Error: Location not found! Please check spelling from the list.\n";
+        return;
+    }
+
+    if (startId == endId) {
+        cout << "\nYou are already at Varendra University!\n";
+        return;
+    }
+
+    // Min-Priority Queue: pair<খরচ, নোড আইডি>
+    priority_queue<pair<int, int>, vector<pair<int, int>>, greater<pair<int, int>>> pq;
+    vector<int> minCost(nodeCount, 1e9); // শুরুতে সব নোডের খরচ ইনফিনিটি (1e9)
+    vector<int> parent(nodeCount, -1);   // পথ মনে রাখার জন্য প্যারেন্ট অ্যারে
+
+    // সোর্স নোড ইনিশিয়ালাইজেশন
+    minCost[startId] = 0;
+    pq.push({0, startId});
+
+    // ডাইজকস্ট্রার মূল লুপ
+    while (!pq.empty()) {
+        int currentCost = pq.top().first;
+        int u = pq.top().second;
+        pq.pop();
+
+        if (currentCost > minCost[u]) continue;
+        if (u == endId) break; // গন্তব্যে পৌঁছালে লুপ শেষ
+
+        for (const auto& edge : adj[u]) {
+            int v = edge.to;
+            // choice = 1 হলে ভাড়া (fare), choice = 2 হলে সময় (time)
+            int weight = (choice == 1) ? edge.fare : edge.time;
+
+            // রিলাক্সেশন (Relaxation)
+            if (minCost[u] + weight < minCost[v]) {
+                minCost[v] = minCost[u] + weight;
+                parent[v] = u;
+                pq.push({minCost[v], v});
+            }
+        }
+    }
+
+    if (minCost[endId] == 1e9) {
+        cout << "\nNo route found to Varendra University.\n";
+        return;
+    }
+
+    // ব্যাকট্র্যাকিং করে সঠিক পথ (Path) বের করা
+    vector<int> path;
+    int curr = endId;
+    while (curr != -1) {
+        path.push_back(curr);
+        curr = parent[curr];
+    }
+    reverse(path.begin(), path.end());
+
+    // মোট ভাড়া ও মোট সময় গণনা
+    int totalFare = 0;
+    int totalTime = 0;
+
+    cout << "\n=======================================================\n";
+    cout << "  Optimal Route to Varendra University\n";
+    cout << "  Criteria: " << ((choice == 1) ? "Cheapest Route (Lowest Fare)\n" : "Fastest Route (Minimum Time)\n");
+    cout << "=======================================================\n";
+    
+    cout << "Route: ";
+    for (size_t i = 0; i < path.size(); i++) {
+        cout << idToName[path[i]];
+        if (i + 1 < path.size()) cout << " -> ";
+    }
+    cout << "\n\nStep-by-Step Travel Details:\n";
+
+    for (size_t i = 0; i + 1 < path.size(); i++) {
+        int u = path[i];
+        int v = path[i + 1];
+        for (const auto& edge : adj[u]) {
+            if (edge.to == v) {
+                totalFare += edge.fare;
+                totalTime += edge.time;
+                cout << "  " << (i + 1) << ". " << idToName[u] << " -> " << idToName[v]
+                     << " (" << edge.fare << " Tk, " << edge.time << " mins)\n";
+                break;
+            }
+        }
+    }
+
+    cout << "-------------------------------------------------------\n";
+    cout << "Total Auto Fare : " << totalFare << " Taka\n";
+    cout << "Total Estimated Time       : " << totalTime << " Minutes\n";
+    cout << "=======================================================\n";
+}
 
 int main() {
 
